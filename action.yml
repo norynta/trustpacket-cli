@@ -1,0 +1,33 @@
+name: "TrustPacket Security Questionnaire Auto-Fill"
+description: "Auto-fill SIG Lite, CAIQ v4, VSAQ, or custom CSV security questionnaires from your repo's SECURITY.md using TrustPacket by Norynta, Inc."
+author: "Norynta, Inc."
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  kb-file:
+    description: "Path to your security knowledge base file (e.g. SECURITY.md)"
+    required: true
+    default: "SECURITY.md"
+  questionnaire-file:
+    description: "Path to the buyer's CSV questionnaire"
+    required: true
+  output-file:
+    description: "Output CSV path for the filled questionnaire"
+    required: false
+    default: "trustpacket-filled.csv"
+  api-key:
+    description: "Optional TrustPacket Pro/Deal Pass token (omit for free 10-row preview)"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run TrustPacket CLI
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/trustpacket.py" fill \
+          --kb "${{ inputs.kb-file }}" \
+          --questionnaire "${{ inputs.questionnaire-file }}" \
+          --out "${{ inputs.output-file }}" \
+          ${{ inputs.api-key != '' && format('--api-key "{0}"', inputs.api-key) || '' }}

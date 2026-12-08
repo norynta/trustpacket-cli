@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "trustpacket": {
+      "command": "python3",
+      "args": ["/path/to/trustpacket.py", "mcp"],
+      "env": {
+        "TRUSTPACKET_BASE_URL": "https://norynta.com/trust"
+      }
+    }
+  }
+}
